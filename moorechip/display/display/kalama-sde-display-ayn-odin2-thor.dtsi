@@ -471,15 +471,12 @@
 			      &dsi_ch13726a_amoled_video>;
 };
 
-&htr3212l {
-	panel = <&dsi_icna3520_1080p_dsc_cmd>;
-	secondary-panel = <&dsi_ch13726a_amoled_video>;
-};
-
-&htr3212r {
-	panel = <&dsi_icna3520_1080p_dsc_cmd>;
-	secondary-panel = <&dsi_ch13726a_amoled_video>;
-};
+/*
+ * The stick LEDs are not linked to the panels: the lighting HAL turns them off
+ * with the screen. Following the panels would blink them whenever Android
+ * switches between one and both screens, which turns both panels off for a
+ * moment.
+ */
 
 &joystick {
 	panel = <&dsi_icna3520_1080p_dsc_cmd>;
