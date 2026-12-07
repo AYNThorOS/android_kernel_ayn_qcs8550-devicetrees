@@ -84,7 +84,12 @@
 	status = "disabled";
 };
 
-// TODO: Unknown, but removal of this breaks booting recovery.
+/*
+ * L1B (PM8550 LDO1, 1.8 V) feeds a board load that is not described in
+ * DT, so nothing holds a vote on it and the regulator core would turn it
+ * off at late init (recovery stops booting without this). Stock Thor
+ * firmware also marks it regulator-always-on.
+ */
 &L1B {
 	regulator-always-on;
 };
