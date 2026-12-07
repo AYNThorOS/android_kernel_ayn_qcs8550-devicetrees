@@ -11,6 +11,32 @@
 	qcom,mdss-dsi-bl-inverted-dbv;
 };
 
+/*
+ * Keep both panels powered and asleep while their display is off: turning a
+ * screen back on is then only sleep out and display on, instead of a reset
+ * and the full init sequence with its 120 ms waits. The long waits after
+ * sleep in/out are only needed around powering the panel up or down, which
+ * now only happens at boot and in ESD recovery.
+ */
+&dsi_ch13726a_amoled_video {
+	qcom,mdss-dsi-sleep-when-off;
+
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-sleep-in-command = [
+				05 01 00 00 00 00 02 28 00 // Display Off
+				05 01 00 00 11 00 02 10 00 // Sleep In
+			];
+			qcom,mdss-dsi-sleep-in-command-state = "dsi_hs_mode";
+			qcom,mdss-dsi-sleep-out-command = [
+				05 01 00 00 0a 00 02 11 00 // Sleep Out
+				05 01 00 00 00 00 02 29 00 // Display On
+			];
+			qcom,mdss-dsi-sleep-out-command-state = "dsi_lp_mode";
+		};
+	};
+};
+
 &dsi_icna3520_1080p_dsc_cmd {
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply>;
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
@@ -20,6 +46,38 @@
 	qcom,mdss-dsi-bl-inverted-dbv;
 	qcom,platform-reset-gpio = <&tlmm 137 0>;
 	qcom,platform-bklight-en-gpio = <&tlmm 52 0>;
+};
+
+&dsi_icna3520_1080p_dsc_cmd {
+	qcom,mdss-dsi-sleep-when-off;
+
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-sleep-in-command = [
+				05 01 00 00 00 00 02 28 00 // Display Off
+				05 01 00 00 11 00 02 10 00 // Sleep In
+			];
+			qcom,mdss-dsi-sleep-in-command-state = "dsi_hs_mode";
+			qcom,mdss-dsi-sleep-out-command = [
+				05 01 00 00 0a 00 02 11 00 // Sleep Out
+				05 01 00 00 00 00 02 29 00 // Display On
+			];
+			qcom,mdss-dsi-sleep-out-command-state = "dsi_lp_mode";
+		};
+
+		timing@1 {
+			qcom,mdss-dsi-sleep-in-command = [
+				05 01 00 00 00 00 02 28 00 // Display Off
+				05 01 00 00 11 00 02 10 00 // Sleep In
+			];
+			qcom,mdss-dsi-sleep-in-command-state = "dsi_hs_mode";
+			qcom,mdss-dsi-sleep-out-command = [
+				05 01 00 00 0a 00 02 11 00 // Sleep Out
+				05 01 00 00 00 00 02 29 00 // Display On
+			];
+			qcom,mdss-dsi-sleep-out-command-state = "dsi_lp_mode";
+		};
+	};
 };
 
 &dsi_panel_pwr_supply {
