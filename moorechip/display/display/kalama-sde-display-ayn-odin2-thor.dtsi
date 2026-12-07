@@ -175,25 +175,93 @@
 	};
 };
 
+/*
+ * kalama-sde-display-moorechip-common.dtsi remaps the DSI reset/TE pin
+ * states for the Odin 2 wiring. Thor uses the kalama reference wiring:
+ * sde_dsi (ch13726a) reset on gpio133 with its TE on gpio86, sde_dsi1
+ * (icna3520) reset on gpio137 with its TE on gpio87. The video mode
+ * ch13726a does not need its TE routed to the MDP, so gpio86 stays a
+ * plain GPIO, as on stock.
+ */
+&sde_dsi_active {
+	mux {
+		pins = "gpio133";
+	};
+
+	config {
+		pins = "gpio133";
+	};
+};
+
+&sde_dsi_suspend {
+	mux {
+		pins = "gpio133";
+	};
+
+	config {
+		pins = "gpio133";
+	};
+};
+
+&sde_dsi1_active {
+	mux {
+		pins = "gpio137";
+	};
+
+	config {
+		pins = "gpio137";
+	};
+};
+
+&sde_dsi1_suspend {
+	mux {
+		pins = "gpio137";
+	};
+
+	config {
+		pins = "gpio137";
+	};
+};
+
 &sde_te_active {
 	mux {
-		pins = "gpio200";
+		pins = "gpio86";
 		function = "gpio";
 	};
 
 	config {
-		pins = "gpio200";
+		pins = "gpio86";
 	};
 };
 
 &sde_te_suspend {
 	mux {
-		pins = "gpio200";
+		pins = "gpio86";
 		function = "gpio";
 	};
 
 	config {
-		pins = "gpio200";
+		pins = "gpio86";
+	};
+};
+
+&sde_te1_active {
+	mux {
+		pins = "gpio87";
+	};
+
+	config {
+		pins = "gpio87";
+	};
+};
+
+&sde_te1_suspend {
+	mux {
+		pins = "gpio87";
+	};
+
+	config {
+		pins = "gpio87";
 	};
 };
 
