@@ -38,6 +38,11 @@
 };
 
 &dsi_icna3520_1080p_dsc_cmd {
+	/*
+	 * The panel only runs in command mode: don't advertise video mode
+	 * timings for a panel operating mode switch it can't do.
+	 */
+	/delete-property/ qcom,mdss-dsi-panel-mode-switch;
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply>;
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
 	qcom,mdss-dsi-bl-min-level = <10>;
