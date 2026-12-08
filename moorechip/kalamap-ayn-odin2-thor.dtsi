@@ -1,5 +1,4 @@
 #include "kalamap-moorechip-common.dtsi"
-#include "joystick/kalamap-moorechip-joystick-nintendo.dtsi"
 #include "leds/kalamap-moorechip-leds-htr3212.dtsi"
 #include "vibrator/kalamap-moorechip-vibrator-lra.dtsi"
 
@@ -8,25 +7,17 @@
 };
 
 /*
- * The Thor sticks rest a few tens of raw counts off centre (seen: -15, -9,
- * -15, -31) on the default -1350..1350 range. A deadzone of 55 counts, about
- * 4 % of the half range, keeps them at exactly 0 at rest; the driver
- * rescales outside it, so full deflection still reaches full scale. A
- * calibration written to the driver's sysfs "calibration" node (the HAL
- * restores the user's at boot) replaces these defaults.
+ * ThorOS gamepad firmware (hardware/ayn/firmware/moorechip-mcu). The
+ * thor-gamepad driver keeps the MCU on the bundled thor-gamepad-mcu.bin and
+ * owns calibration, so none of the moorechip,* tuning applies.
  */
 &joystick {
-	moorechip,stick-left-x-deadzone = <55>;
-	moorechip,stick-left-y-deadzone = <55>;
-	moorechip,stick-right-x-deadzone = <55>;
-	moorechip,stick-right-y-deadzone = <55>;
-	/*
-	 * The triggers rest at about 1480 (seen: 1484 and 1464), not at the
-	 * driver's default of 1900, which made them read about 20 % pressed
-	 * when released. Their raw value falls as they are pressed.
-	 */
-	moorechip,trigger-left-max = <1400>;
-	moorechip,trigger-right-max = <1400>;
+	compatible = "ayn,thor-gamepad";
+	/delete-property/ moorechip,boot-gpio;
+	/delete-property/ moorechip,reset-gpio;
+	reset-gpios = <&tlmm 0 GPIO_ACTIVE_LOW>;
+	boot-gpios = <&tlmm 1 GPIO_ACTIVE_HIGH>;
+	ayn,layout = "nintendo";
 };
 
 &sdhc_2 {
