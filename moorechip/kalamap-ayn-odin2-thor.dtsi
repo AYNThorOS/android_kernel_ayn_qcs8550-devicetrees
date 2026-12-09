@@ -7,7 +7,7 @@
 };
 
 /*
- * ThorOS gamepad firmware (hardware/ayn/firmware/moorechip-mcu). The
+ * ThorOS gamepad firmware (github.com/AYNThorOS/thor-gamepad-mcu). The
  * thor-gamepad driver keeps the MCU on the bundled thor-gamepad-mcu.bin and
  * owns calibration, so none of the moorechip,* tuning applies.
  */
