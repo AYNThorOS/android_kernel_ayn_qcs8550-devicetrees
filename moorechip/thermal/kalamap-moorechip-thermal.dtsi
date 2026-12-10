@@ -694,57 +694,34 @@
 	};
 
 	/*
-	 * The USB connector moves the fan through all 8 levels, a degree apart,
-	 * so the level speeds of the fan curve apply to it too. The fan HAL
-	 * keeps these trips; it moves only the CPU and GPU ones.
+	 * The USB connector sits around 43 C while charging. It starts the fan at
+	 * 47 C and moves it up to level 4 by 52 C; higher levels are left to the
+	 * CPU and GPU. The fan HAL keeps these trips; it moves only the CPU and
+	 * GPU ones.
 	 */
 	usb-therm {
 		trips {
 			fan_usb_config0: fan-usb-config0 {
-				temperature = <40000>;
-				hysteresis = <2000>;
+				temperature = <47000>;
+				hysteresis = <3000>;
 				type = "active";
 			};
 
 			fan_usb_config1: fan-usb-config1 {
-				temperature = <41000>;
-				hysteresis = <2000>;
+				temperature = <48000>;
+				hysteresis = <3000>;
 				type = "active";
 			};
 
 			fan_usb_config2: fan-usb-config2 {
-				temperature = <42000>;
-				hysteresis = <2000>;
+				temperature = <50000>;
+				hysteresis = <3000>;
 				type = "active";
 			};
 
 			fan_usb_config3: fan-usb-config3 {
-				temperature = <43000>;
-				hysteresis = <2000>;
-				type = "active";
-			};
-
-			fan_usb_config4: fan-usb-config4 {
-				temperature = <44000>;
-				hysteresis = <2000>;
-				type = "active";
-			};
-
-			fan_usb_config5: fan-usb-config5 {
-				temperature = <45000>;
-				hysteresis = <2000>;
-				type = "active";
-			};
-
-			fan_usb_config6: fan-usb-config6 {
-				temperature = <46000>;
-				hysteresis = <2000>;
-				type = "active";
-			};
-
-			fan_usb_config7: fan-usb-config7 {
-				temperature = <47000>;
-				hysteresis = <2000>;
+				temperature = <52000>;
+				hysteresis = <3000>;
 				type = "active";
 			};
 		};
@@ -768,26 +745,6 @@
 			fan_cdev_3 {
 				trip = <&fan_usb_config3>;
 				cooling-device = <&fan0 4 4>;
-			};
-
-			fan_cdev_4 {
-				trip = <&fan_usb_config4>;
-				cooling-device = <&fan0 5 5>;
-			};
-
-			fan_cdev_5 {
-				trip = <&fan_usb_config5>;
-				cooling-device = <&fan0 6 6>;
-			};
-
-			fan_cdev_6 {
-				trip = <&fan_usb_config6>;
-				cooling-device = <&fan0 7 7>;
-			};
-
-			fan_cdev_7 {
-				trip = <&fan_usb_config7>;
-				cooling-device = <&fan0 8 8>;
 			};
 		};
 	};
