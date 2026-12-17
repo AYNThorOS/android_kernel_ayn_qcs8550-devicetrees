@@ -92,6 +92,17 @@
 			linux,can-disable;
 		};
 	};
+
+	/*
+	 * The NSP (CDSP) is fused off on this QCS8550 (soc0 feature code AC;
+	 * adsprpc: "cdsp part defective") and the bootloader drops
+	 * remoteproc-cdsp, so the loader's rproc never appears and its probe
+	 * is deferred and retried ~80 times during boot. Nothing uses
+	 * /sys/kernel/boot_cdsp.
+	 */
+	qcom,msm-cdsp-loader {
+		status = "disabled";
+	};
 };
 
 &qupv3_hub_i2c0 {
