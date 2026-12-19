@@ -94,11 +94,11 @@
 	};
 
 	/*
-	 * The NSP (CDSP) is fused off on this QCS8550 (soc0 feature code AC;
-	 * adsprpc: "cdsp part defective") and the bootloader drops
-	 * remoteproc-cdsp, so the loader's rproc never appears and its probe
-	 * is deferred and retried ~80 times during boot. Nothing uses
-	 * /sys/kernel/boot_cdsp.
+	 * The NSP (CDSP) is a subset part on this QCS8550 (soc0 feature code
+	 * AC): some units compute wrong results on it, so it stays off until
+	 * it is switched on in Thor Center (handheld HAL, which starts the
+	 * remoteproc itself). The loader would start it at every boot through
+	 * /sys/kernel/boot_cdsp (init.qti.kernel.rc).
 	 */
 	qcom,msm-cdsp-loader {
 		status = "disabled";

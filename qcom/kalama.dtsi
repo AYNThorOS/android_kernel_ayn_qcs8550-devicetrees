@@ -2730,7 +2730,14 @@
 		};
 	};
 
-	cdsp_pas: remoteproc-cdsp@32300000 {
+	/*
+	 * Named remoteproc_cdsp, not remoteproc-cdsp: on chips whose NSP is a
+	 * subset part (soc0 subset_parts bit 15, e.g. QCS_KALAMAP-3-AC) the
+	 * bootloader writes status = "no" into /soc/remoteproc-cdsp@32300000,
+	 * found by that path. Under this name the kernel creates the device and
+	 * leaves the DSP offline until userspace starts it.
+	 */
+	cdsp_pas: remoteproc_cdsp@32300000 {
 		compatible = "qcom,kalama-cdsp-pas";
 		reg = <0x32300000 0x10000>;
 		status = "ok";
